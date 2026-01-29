@@ -1,0 +1,7 @@
+# AWS Bedrock AgentCore MCP Server Dependencies
+# The main MCP server is installed via uvx at runtime
+# These are supporting dependencies
+
+# UV package manager (provides uvx)
+uv>=0.4.0
+
