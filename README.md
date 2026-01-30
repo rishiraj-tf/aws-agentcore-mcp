@@ -4,7 +4,7 @@ A deployable MCP (Model Context Protocol) server for AWS Bedrock AgentCore, desi
 
 ## Overview
 
-This repository wraps the official [AWS Bedrock AgentCore MCP Server](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/mcp-getting-started.html) and exposes it as an HTTP service with SSE (Server-Sent Events) transport at the `/mcp` endpoint.
+This repository wraps the official [AWS Bedrock AgentCore MCP Server](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/mcp-getting-started.html) and exposes it as an HTTP service using FastMCP at the `/mcp` endpoint.
 
 ## Features
 
@@ -100,8 +100,11 @@ Add the following to `.kiro/settings/mcp.json`:
 # Install dependencies
 pip install -r requirements.txt
 
-# Run the server
+# Run the server (default port 3000)
 python main.py
+
+# Or with custom port
+PORT=3001 python main.py
 ```
 
 ### Run with Docker
@@ -132,6 +135,7 @@ docker run -p 3000:3000 \
 ## References
 
 - [AWS Bedrock AgentCore MCP Documentation](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/mcp-getting-started.html)
+- [FastMCP](https://github.com/jlowin/fastmcp) - Python MCP framework
 - [TrueFoundry Documentation](https://docs.truefoundry.com)
 - [Model Context Protocol](https://modelcontextprotocol.io/)
 
