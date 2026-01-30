@@ -24,6 +24,10 @@ def main():
     # Configure server settings
     mcp.settings.host = host
     mcp.settings.port = port
+    
+    # Disable DNS rebinding protection for production deployment
+    # This allows requests from any host (e.g., gateway.truefoundry.ai)
+    mcp.settings.transport_security.enable_dns_rebinding_protection = False
 
     print("=" * 60)
     print("AWS Bedrock AgentCore MCP Server")
